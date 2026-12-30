@@ -9,7 +9,7 @@ using HarmonyLib;
 using UnityEngine;
 
 /// <summary>Opens a grid with every item in the game. A click puts one in the inventory.</summary>
-[BepInPlugin("de.mrkoby07.bhl.itemspawner", "BHL Item Spawner", "1.0.0")]
+[BepInPlugin("de.mrkoby07.bhl.itemspawner", "BHL Item Spawner", "1.0.1")]
 [BepInDependency(Library.Guid)]
 public class ItemPlugin : BaseUnityPlugin
 {
@@ -115,7 +115,6 @@ public class ItemPanel : Panel
         {
             Give(items[over]);
             ItemPlugin.Say("Gave " + items[over].Field("itemName").GetValue<string>());
-            Sound();
         }
         if (Event.current.type == EventType.Repaint && over >= 0) hovered = over;
 
