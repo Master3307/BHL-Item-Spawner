@@ -4,19 +4,27 @@ using System.Linq;
 using BattleheartMods;
 using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
 /// <summary>Opens a grid with every item in the game. A click puts one in the inventory.</summary>
-[BepInPlugin("de.mrkoby07.bhl.itemspawner", "BHL Item Spawner", "0.1.0")]
+[BepInPlugin("de.mrkoby07.bhl.itemspawner", "BHL Item Spawner", "1.0.0")]
 [BepInDependency(Library.Guid)]
 public class ItemPlugin : BaseUnityPlugin
 {
     private ConfigEntry<KeyCode> key;
 
+    private static ManualLogSource log;
     private void Awake()
     {
+        log = Logger;
         key = Config.Bind("General", "Key", KeyCode.F8, "Opens and closes the grid.");
+    }
+
+    public static void Say(string text)
+    {
+        log.LogInfo(text);
     }
 
     private void Update()
@@ -106,6 +114,7 @@ public class ItemPanel : Panel
         if (over >= 0 && DrawItem(items[over], new Rect(left + over % columns * size, space.y + over / columns * size, size, size)))
         {
             Give(items[over]);
+            ItemPlugin.Say("Gave " + items[over].Field("itemName").GetValue<string>());
             Sound();
         }
         if (Event.current.type == EventType.Repaint && over >= 0) hovered = over;
