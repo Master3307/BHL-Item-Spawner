@@ -1,0 +1,23 @@
+{
+  "name": "Item Spawner",
+  "description": "A grid with every item in the game. Click one and it is in your inventory.",
+  "author": "MrKoby07",
+  "homepage": "https://github.com/Master3307/BHL-Item-Spawner",
+  "license": "MIT",
+  "updates": "https://github.com/Master3307/BHL-Item-Spawner",
+  "needs": [
+    {
+      "guid": "de.mrkoby07.bhl.library",
+      "name": "Library",
+      "link": "https://github.com/Master3307/BHL-Library"
+    }
+  ],
+  "worksWith": [
+    {
+      "guid": "de.mrkoby07.bhl.outfits",
+      "name": "NPC Outfits",
+      "link": "https://github.com/Master3307/BHL-NPC-Outfits",
+      "about": "Its outfits are in the grid too."
+    }
+  ]
+}
